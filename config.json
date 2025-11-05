@@ -1,0 +1,13 @@
+{
+  "database": {
+    "url": "jdbc:mariadb://localhost:3306/crawler_test_db",
+    "username": "crawler_user",
+    "password": "password",
+    "driverClassName": "org.mariadb.jdbc.Driver"
+  },
+  "crawler": {
+    "includeIndexes": true,
+    "detectManyToMany": true,
+    "excludeTables": []
+  }
+}
