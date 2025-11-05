@@ -1,10 +1,7 @@
--- Simple Student Database Schema
-
 DROP DATABASE IF EXISTS student_db;
 CREATE DATABASE student_db;
 USE student_db;
 
--- Students table
 CREATE TABLE students (
     id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(100) NOT NULL,
@@ -13,14 +10,12 @@ CREATE TABLE students (
     INDEX idx_email (email)
 );
 
--- Courses table
 CREATE TABLE courses (
     id INT PRIMARY KEY AUTO_INCREMENT,
     course_name VARCHAR(100) NOT NULL,
     credits INT NOT NULL
 );
 
--- Enrollments (Many-to-Many join table)
 CREATE TABLE enrollments (
     student_id INT NOT NULL,
     course_id INT NOT NULL,
@@ -31,7 +26,6 @@ CREATE TABLE enrollments (
     FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
 );
 
--- Insert sample data
 INSERT INTO students (name, email, age) VALUES 
 ('Alice Johnson', 'alice@school.edu', 20),
 ('Bob Smith', 'bob@school.edu', 22),
